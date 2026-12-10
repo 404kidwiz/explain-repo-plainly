@@ -1,5 +1,7 @@
 # explain-repo-plainly
 
+<p align="center"><img src="assets/hero-cutaway.jpg" alt="A laptop drawn as a cutaway dollhouse: inside, a tiny restaurant with a shop counter, a kitchen, a pantry and a delivery dock, and one order ticket travelling from counter to plate" width="820"></p>
+
 An agent skill that reads a codebase and explains it so a person can understand it **and retell it**: what the software does, its main parts or layers, how they connect, one real request traced from start to finish, and why it was probably built this way. Each reason is labelled with how sure the explanation is.
 
 It works in two modes.
@@ -8,6 +10,8 @@ It works in two modes.
 |---|---|---|
 | **Plain-English guide** | Someone non-technical: an investor, a co-founder, a parent, a client | A short guide using one everyday comparison (a restaurant, a post office...) and a few defined terms, plus help for retelling it to someone else |
 | **Interview prep pack** | The person who built the project, often with AI coding agents, getting ready for a recruiter screen or a technical interview | A 30-second pitch, a 2-minute walkthrough, the architecture by layer, a whiteboard diagram of 7 boxes or fewer, how the pieces connect, design trade-offs, likely questions with answers, and an honest way to talk about building it with AI |
+
+<p align="center"><img src="assets/rosetta-repo.jpg" alt="A Rosetta Stone carved in three bands: code symbols at the top, five connected boxes in the middle, and a picture story at the bottom of a customer ordering, a cook cooking and a plate arriving" width="640"><br><em>One order, said three ways: as code, as a diagram, as a story anyone can retell.</em></p>
 
 ## Why the interview mode exists
 
@@ -61,6 +65,7 @@ references/
   finding-the-why.md          # where reasons come from, and how to label them
   analogy-bank.md             # comparison worlds, and where each one breaks
 scripts/plain_check.py        # readability checker
+assets/                       # README images (not needed to use the skill)
 evals/                        # test cases (see below)
 ```
 
