@@ -1,6 +1,6 @@
 # explain-repo-plainly
 
-<p align="center"><img src="assets/hero-cutaway.jpg" alt="A laptop drawn as a cutaway dollhouse: inside, a tiny restaurant with a shop counter, a kitchen, a pantry and a delivery dock, and one order ticket travelling from counter to plate" width="820"></p>
+<p align="center"><img src="assets/hero-dashboard.jpg" alt="A SaaS analytics dashboard on a glass slab, with its API, application logic and database layers stacked beneath it in a dark hall, payment, email, AI and phone services linked at the side, and one amber beam tracing a request down to the database and back into a chart" width="820"></p>
 
 An agent skill that reads a codebase and explains it so a person can understand it **and retell it**: what the software does, its main parts or layers, how they connect, one real request traced from start to finish, and why it was probably built this way. Each reason is labelled with how sure the explanation is.
 
