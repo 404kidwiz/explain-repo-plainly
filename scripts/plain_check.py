@@ -2,14 +2,14 @@
 """Plain-language check for an explain-repo-plainly guide.
 
 Reports, for the reader-facing part of the guide (everything except code
-blocks, the "Word list" section and the "For engineers" appendix):
+blocks, the "Word list" / "Know it cold" glossary and the "For engineers" appendix):
   - Flesch-Kincaid grade level (approximate; syllables are estimated)
   - body word count, and the sentence count of the "30-second version"
   - sentences longer than 25 words
   - technical terms used without a definition
   - condescending filler words ("simply", "just", "obviously", ...)
 
-A term counts as defined if it appears in the guide's "Word list" section, or
+A term counts as defined if it appears in the "Word list" or "Know it cold" section, or
 if its first use in the body sits inside parentheses, e.g.
 "the part that remembers customers (engineers call it the database)".
 
@@ -44,13 +44,18 @@ JARGON = [
     "stdio", "localhost", "dns", "cdn", "ssr", "compile",
     "linter", "npm", "pnpm", "callback", "rate limit", "idempotent",
     "stateless", "stateful", "multi-tenant", "launchd", "subprocess",
+    # Common in interview packs: an interviewer may ask the builder to define
+    # any of these, so the "Know it cold" glossary should cover them.
+    "pub/sub", "ivr", "replica", "jsonl", "ci/cd", "state machine",
+    "circuit breaker", "reranker", "named pipe", "context window",
+    "load balancer", "sharding", "message broker",
 ]
 
 CONDESCENDING = ["simply", "just", "obviously", "easy", "easily", "trivial",
                  "of course", "don't worry"]
 
 EXCLUDED_SECTION = re.compile(
-    r"^#{1,6}\s+(word list|glossary|for engineers.*|appendix.*)\s*$", re.I)
+    r"^#{1,6}\s+(word list|glossary|know it cold|for engineers.*|appendix.*)\s*$", re.I)
 
 
 def split_sections(text: str):
@@ -61,7 +66,7 @@ def split_sections(text: str):
     for line in text.splitlines():
         if re.match(r"^#{1,6}\s+", line):
             if EXCLUDED_SECTION.match(line):
-                mode = "gloss" if re.search(r"word list|glossary", line, re.I) else "skip"
+                mode = "gloss" if re.search(r"word list|glossary|know it cold", line, re.I) else "skip"
                 continue
             if re.match(r"^#{1,2}\s+", line):
                 mode = "body"
@@ -102,7 +107,9 @@ def clean(text: str) -> str:
     text = re.sub(r"`[^`]*`", " ", text)                      # inline code
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)     # links
     text = re.sub(r"^\s*\|.*\|\s*$", "", text, flags=re.M)   # tables
-    text = re.sub(r"^#{1,6}\s+", "", text, flags=re.M)       # heading marks
+    # Headings are labels, not prose: drop them so they are not counted as
+    # sentences (they skewed grade and the 30-second sentence count).
+    text = re.sub(r"^#{1,6}\s+.*$", "", text, flags=re.M)
     text = re.sub(r"^\s*([-*+>]|\d+\.)\s+", "", text, flags=re.M)
     text = re.sub(r"[*_]{1,3}", "", text)
     return text
@@ -179,7 +186,7 @@ def main(argv):
 
     words = len(re.findall(r"[A-Za-z0-9']+", body))
     summary_sents = None
-    m = re.search(r"^#{1,6}\s+[^\n]*(30.second|in a nutshell|short version|tl;?dr)[^\n]*\n(.*?)(?=^#{1,6}\s)",
+    m = re.search(r"^#{1,6}\s+[^\n]*(30.second|in a nutshell|short version|tl;?dr)[^\n]*\n(.*?)(?=^#{1,6}\s|\Z)",
                   raw, re.I | re.M | re.S)
     if m:
         summary_sents = len(sentences(clean(m.group(2))))

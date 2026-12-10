@@ -1,0 +1,22 @@
+[
+  {"query": "my dad keeps asking what my startup actually does. can you look through ~/code/shiftly and write something he'd understand about how the app works? he's not a tech guy at all", "should_trigger": true},
+  {"query": "I'm handing the ~/work/billing-service repo over to our new ops manager, who doesn't code. Write her a plain-English overview of what the pieces are, how they connect, and why it was built the way it was.", "should_trigger": true},
+  {"query": "Got a board meeting Monday. Need a non-technical walkthrough of our platform repo (~/repos/atlas) - main components, how data flows, what's risky. Board members are finance people.", "should_trigger": true},
+  {"query": "i built most of ~/projects/tidepool with cursor and claude code and now i have a system design interview at stripe on friday where i'm supposed to present a past project. help me actually understand the architecture so i can defend it", "should_trigger": true},
+  {"query": "Recruiter screen tomorrow, they want me to talk about a project for 5 min. Can you go through ~/dev/ledgerlite and give me a pitch plus the layers and how they talk to each other? I vibe coded it honestly", "should_trigger": true},
+  {"query": "explain this repo to me like I'm not an engineer: ~/Downloads/open-source-crm-main. what are the main parts and why would someone design it like this", "should_trigger": true},
+  {"query": "Our client (a dental clinic owner) wants to understand what we built for them before signing off. Repo is ~/clients/smileflow. Write them a short explanation of the system in everyday language with a simple diagram.", "should_trigger": true},
+  {"query": "prep me for the 'walk me through your project' question for an AI engineer interview. project is the RAG chatbot in ~/code/docbot that I mostly built by prompting Codex. what would they ask and how do I answer honestly about using AI", "should_trigger": true},
+  {"query": "my cofounder is the business side and wants to finally get how our backend works. can you break down ~/startup/api into layman's terms - components, how they connect, and the reasoning behind the architecture", "should_trigger": true},
+  {"query": "Write architecture docs for ~/work/payments-gateway for the engineering wiki: module boundaries, sequence diagrams for the charge flow, and the retry semantics. Audience is our backend team.", "should_trigger": false},
+  {"query": "can you review the PR diff in ~/work/inventory on branch feature/stock-sync and tell me if there are bugs or race conditions before I merge", "should_trigger": false},
+  {"query": "what does this function do? it's in ~/code/app/utils/debounce.ts, the one called debounceLeading. I don't get the timer logic", "should_trigger": false},
+  {"query": "I have a behavioural interview at Amazon next week. Help me write STAR stories about leadership and dealing with conflict from my last job as a product manager.", "should_trigger": false},
+  {"query": "Generate API reference docs (endpoints, params, response schemas) for the Express server in ~/projects/rest-api so external developers can integrate with it.", "should_trigger": false},
+  {"query": "Explain how transformers and attention work in plain English - I'm a marketer trying to understand what ChatGPT is doing under the hood.", "should_trigger": false},
+  {"query": "help me rewrite my resume bullet points for my orderbot side project so they sound more impressive for software engineering roles, here's what I have: built voice ordering app with Next.js and Twilio", "should_trigger": false},
+  {"query": "Write the README for ~/code/cli-timer: install instructions, usage examples, flags, and a contributing section. It's an open source CLI for developers.", "should_trigger": false},
+  {"query": "I'm interviewing a senior engineer candidate tomorrow for our team. Give me system design questions to ask and what good answers look like for a URL shortener.", "should_trigger": false},
+  {"query": "refactor ~/work/monolith/src/orders into separate services and draw me the new architecture diagram, we're planning the migration", "should_trigger": false},
+  {"query": "summarize what changed in ~/repos/atlas over the last two weeks from the git log so I can post a status update in slack for the eng team", "should_trigger": false}
+]

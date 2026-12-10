@@ -1,281 +1,205 @@
 ---
 name: explain-repo-plainly
 description: >
-  Explain a codebase so a person can understand it and retell it: what the
-  software does, its main parts or layers, how they connect, one real request
-  traced end to end, and why it was likely built this way (with honest
-  confidence levels). Two modes. (1) A plain-English guide for non-technical
-  readers: use when someone wants a repo, app or system explained "in layman's
-  terms", "for a non-technical person", "for my cofounder / investor / client /
-  boss / family", or wants handover notes for non-engineers. (2) An interview
-  prep pack for the person who built it (including projects built with AI
-  coding agents): use when someone needs to explain or defend their own
-  project in a recruiter screen, technical interview or system design
-  discussion, e.g. "help me explain my project in an interview", "prep me to
-  walk an interviewer through this repo", "I built this with Claude and need to
-  explain the architecture". Not for code review, API reference docs, or
-  general job-search coaching.
+  Default skill for explaining a specific repo or app to a human. Use it
+  whenever someone points at a codebase (a path, folder or project name) and
+  asks what it does, what the parts or layers are, how they connect or why it
+  was built that way, and the answer is for a person rather than for code
+  work: themselves as a non-engineer, a cofounder, boss, ops staff, new owner,
+  board, investors, clients or family. Also use it when people need to talk
+  about their own project out loud, such as a recruiter screen, technical
+  interview, system design round or pitch, even if they vibe-coded it or AI
+  agents wrote most of it. Load it before opening any files. It adds checks
+  that an improvised summary skips: claims backed by files, features
+  confirmed live, honest "why" labels and a jargon check. Not for code
+  review, READMEs or engineer docs, changelogs, resumes, or explaining
+  general tech concepts.
 ---
 
 # Explain a repo plainly
 
-(In interview mode the reader is the builder, who will speak it to an
-interviewer. See step 1. Everything below about honesty and evidence applies
-even more strictly there, because an interviewer can ask to see the code.)
-
-By default the reader is a smart adult who does not write code: a founder, investor,
-client, manager, relative or new non-engineering teammate. After reading, they
-should be able to (1) say in one breath what the software does, (2) name its
-main parts and what each is responsible for, (3) follow what happens when
-someone uses it, (4) give the reasons behind the big choices, and (5) explain
-all of that to someone else. That last one is the real test. The guide exists
-so it can be passed along, so it has to survive being retold by a
-non-engineer without turning into nonsense.
+The reader should come away able to (1) say in one breath what the software
+does, (2) name its main parts and what each is responsible for, (3) follow
+what happens when someone uses it, (4) give the reasons behind the big
+choices, and (5) explain all of that to someone else. The fifth is the real
+test: the guide gets passed along, so it has to survive being retold by a
+non-engineer.
 
 Two failures matter most. A **jargon leak** makes the reader feel stupid and
-stop reading. A **confident invention** (a made-up reason, a component that
-doesn't exist) is worse, because the reader will repeat it to others with your
-authority behind it. Everything below is designed to prevent those two.
+stop reading. A **confident invention** (a made-up reason, a component or
+feature that doesn't exist or doesn't run) is worse, because the reader
+repeats it to others with your authority behind it. Most of this workflow
+exists to prevent those two.
 
-## Workflow
+## 1. Fix the scope, the reader and the mode
 
-### 1. Fix the scope and the reader
+From the request, infer which repo (or which part), who will read it, and
+what for: a pitch, a handover, a funding or hiring decision, curiosity, an
+interview. Ask one short question only if the reader or repo is genuinely
+unclear; otherwise state your assumption in the opening note and carry on.
 
-Infer from the request: which repo (or which part), who will read it, and what
-they need it for (pitch, handover, deciding whether to fund or hire, curiosity).
-That purpose decides what to emphasize *and how long the guide is*. Ask one
-short question only if the reader or the repo is genuinely unclear. Otherwise
-state your assumption in the document's opening note and carry on.
-
-| Reader | What they care about | Guide body length (excluding the "For engineers" appendix) | Include "Limits" section? |
+| Reader | What they care about | Body length (excl. engineers appendix) | "Limits" section |
 |---|---|---|---|
-| Family, friends, curious outsiders | "so what does it do, and how does it work" | 600 to 1,200 words | Only if it affects them; otherwise skip |
-| Cofounder, manager, client, new non-engineer teammate | who does what, what's fragile, what it costs | 1,200 to 2,200 words | Yes |
-| Investor, board, acquirer | what's hard to copy, what's risky, what's proven vs planned | 1,500 to 2,500 words | Yes, and be precise |
-| **The builder, preparing for a recruiter screen or technical interview** | being able to explain and defend the system aloud | 2,500 to 4,000 words | Yes, as "weak spots and what I'd do next" |
+| Family, friends, curious outsiders | what it does and roughly how | 600–1,200 words | only if it affects them |
+| Cofounder, manager, client, non-engineer teammate | who does what, what's fragile, what it costs | 1,200–2,200 | yes |
+| Investor, board, acquirer | what's hard to copy, what's risky, proven vs planned | 1,500–2,500 | yes, precisely |
+| **The builder, prepping for a recruiter screen or technical interview** | explaining and defending it aloud | 2,500–4,000 | as "weak spots" |
 
-**Interview mode.** If the person asking built the project and needs to
-explain it to a recruiter or interviewer, read `references/interview-mode.md`
-now and follow it. The investigation, evidence labels and "is it actually
-live?" checks below still apply in full. The output, structure and writing
-rules come from that file: technical terms are used and defined rather than
-avoided, the system is organized by layers, and the pack includes talk
-tracks, a whiteboard diagram, a question bank and an honest account of how AI
-was used. Steps 3 and 4 below (parts and analogy world) are replaced by its
-layer mapping.
+Aim for 80–90% of the top of the range. Drafts that fill the budget exactly
+are usually padded, and a guide nobody finishes explains nothing.
 
-Treat the top of each range as a ceiling and aim for roughly 80 to 90% of it.
-Drafts that fill the budget exactly tend to be padded. Length matters because
-a guide nobody finishes explains nothing, and a guide meant to be forwarded is
-read by people with even less patience than the first reader.
+**Interview mode.** If the person asking built the project (often with AI
+coding agents) and needs to explain it to a recruiter or interviewer, read
+`references/interview-mode.md` now. Its layer mapping replaces steps 3 and
+4, and its prep pack replaces the guide in step 6. Everything else here still
+applies (owner notes, honest labels, the checks), more strictly, because an
+interviewer can ask to see the code.
 
-For family and curious readers, keep the tone conversational. Swap the formal
-"How we know: Stated" lines for natural phrasing ("the project notes say...",
-"my best guess is..."), and put the "For engineers" table in your reply
-instead of the guide. The honesty stays. Only the form gets lighter. When you have more true things to say than the budget allows,
-keep the ones this reader needs and move the rest to the appendix or drop them.
+**Family readers.** Keep it conversational: swap "How we know: Stated" for
+natural phrasing ("the project notes say...", "my best guess is...") and put
+the engineers table in your reply rather than the guide. The honesty stays;
+only the form gets lighter.
 
-### 2. Investigate before writing anything
+## 2. Investigate before writing
 
-Read in this order. It moves from intent to structure to evidence, so you
-understand the purpose before you're lost in files:
+Read from intent to structure to evidence, so you know the purpose before
+you're lost in files:
 
-1. **Intent:** README, PRODUCT/PROJECT_SUMMARY/AGENTS/CLAUDE files, `docs/`,
-   landing-page copy, marketing folders. These say what the authors think they
-   built and for whom.
-2. **Shape:** the top-level folder tree (two levels), package manifests
-   (`package.json`, `pyproject.toml`, etc.), deploy config (Dockerfile,
-   `vercel.json`, `railway.toml`, CI workflows), and `.env.example`. External
-   services named in env vars and dependencies (Stripe, Twilio, OpenAI,
-   Postgres) are the system's outside partners.
-3. **Entry points:** where a user or another program first touches the code.
-   This means server routes, CLI commands, page routes, scheduled jobs or
-   exported functions. Pick the **one journey** that best shows what the
-   product is for and trace it end to end through the real code.
-4. **History, for the "why":** `git log --oneline | head -200`, any commit
-   messages that say "because/instead/switch/replace/migrate/remove", decision
-   records (ADRs), TODO/FIXME/HACK comments, and changelogs. See
-   `references/finding-the-why.md` for where reasons hide and how to grade them.
-5. **Freshness:** status notes, summaries and READMEs go stale. Before stating
-   a limit or an open item, check whether a newer commit, the changelog's
-   unreleased section, or the code itself has already changed it. When code
-   and notes disagree, the code wins for "what is", and the disagreement goes
-   in your owner notes (step 6).
+1. **Intent:** README, PROJECT_SUMMARY/AGENTS/CLAUDE files, `docs/`, landing
+   copy. What the authors think they built, and for whom.
+2. **Shape:** the folder tree (two levels), package manifests, deploy config
+   (Dockerfile, `vercel.json`, CI workflows) and `.env.example`. Services named
+   in env vars and dependencies (Stripe, Twilio, an AI model, Postgres) are the
+   system's outside partners.
+3. **Entry points and one journey:** routes, CLI commands, pages, scheduled
+   jobs. Pick the one journey that best shows what the product is for and
+   trace it through the real code.
+4. **History, for the why:** `git log --oneline | head -200`, commits saying
+   because/instead/switch/replace/remove, decision records, TODO/FIXME/HACK,
+   changelogs. `references/finding-the-why.md` covers where reasons hide.
+5. **Freshness:** notes and READMEs go stale. When code and docs disagree,
+   the code wins for "what is", and the mismatch goes in owner notes.
 
-Keep a private evidence list as you go: each claim you plan to make and the
-file (or commit) that supports it. Don't run the app, touch production, or
-change the repo just to explain it. Reading is enough, and the repo isn't
-yours to modify.
+Keep a private evidence list: each claim you plan to make and the file or
+commit behind it. Only read: don't run the app, touch production or edit the
+repo to explain it. In a large repo, use the tree, manifests, entry points and
+the journey, and say which areas you skimmed. The repo may not be the whole
+system; when code hints at hosted dashboards, no-code tools or manual steps,
+mention them as outside pieces you couldn't inspect.
 
-Large repos: don't try to read everything. Use the folder tree, manifests,
-entry points and the one journey. Say plainly which areas you skimmed.
+## 3. Choose the cast
 
-### 3. Choose the cast (the components)
+Group code by **responsibility**, not folder: 4 to 7 parts, with 7 as a
+ceiling, not a target. People hold about five things in mind, and folders are
+an engineer's filing system while readers need roles ("the part that takes
+payments"). Fold plumbing (config, utilities, types, build tooling) into the
+part it serves. Treat rented outside services as their own characters;
+"we rent this from Stripe" is often the most important architectural fact.
+Give each part one job a reader can say in a sentence; a part that "runs the
+website and holds the business rules and talks to three vendors" is really
+two or three parts. For each, know its plain name, its job, what it receives,
+what it hands on, and what it is *not* responsible for. Never add a queue, cache or
+service the code doesn't have because systems like this usually do.
 
-Group the code by **responsibility**, not by folder. Use 4 to 7 parts, and
-treat 7 as a ceiling, not a target. Fewer is better when it stays honest,
-especially for casual readers. People hold about five things in mind. Folders are an engineer's filing
-system; the reader needs roles ("the part that takes payments"). Fold plumbing
-(config loaders, utilities, type definitions, build tooling) into the part it
-serves, or mention it once as "supporting machinery". Treat outside services
-(payment provider, AI model, database host) as separate characters. Readers
-understand "we rent this from Stripe" instantly, and it's often the most
-important architectural fact.
+## 4. Pick one analogy world, and say where it breaks
 
-For each part, know: its plain name, its one-line job, what it receives, what
-it hands on, and what it is *not* responsible for.
+Pick one familiar setting that fits how *this* system behaves (does it take
+orders, store things, route messages, watch and alert?), not its branding,
+and map every part onto it. A new metaphor per paragraph makes readers
+rebuild the picture each time. `references/analogy-bank.md` has tested
+mappings. Add one sentence for each important place the analogy breaks
+("unlike a real waiter, this one serves ten thousand tables at once"); that's
+often where the interesting engineering is. Anything the world can't carry
+gets a plain explanation instead of a second world.
 
-### 4. Pick one analogy world, and say where it breaks
+## 5. Work out the why, with honest labels
 
-Choose a single familiar setting that fits *this* system's shape (a
-restaurant, a post office, a library, a shop with a warehouse, a switchboard)
-and map every part onto it. One consistent world beats a new metaphor per
-paragraph. Mixed metaphors make readers rebuild the picture each time and
-remember none of it. Pick the world from how the system actually behaves (does
-it take orders? store things? route messages? watch and alert?). Don't pick it
-from the product's branding. `references/analogy-bank.md` has tested mappings.
+For each major choice (the system's shape, key outside services, anything
+unusual), give the reason and how you know it:
 
-Every analogy breaks somewhere. Add one sentence per important break ("unlike
-a real waiter, this one can serve ten thousand tables at once"). That keeps the
-reader from drawing wrong conclusions, and it's often where the interesting
-engineering is.
+- **Stated:** the docs, commits or comments say so. Cite it and say only what
+  the source says. Your own gloss on top is inferred, so label it separately
+  or cut it; a guess under a "Stated" label borrows authority it hasn't got.
+- **Strongly implied:** the evidence points one way. Say what it is.
+- **Educated guess:** a common reason with no repo-specific evidence. Say so.
 
-### 5. Work out the "why", with honest labels
+Translate each reason into what it buys (time, money, safety, reliability,
+simplicity, flexibility) and what it costs; a decision with no downside isn't
+believable. "They chose TypeScript for type safety and scalability" is usually
+a guess dressed as fact. If you can't find or fairly guess a reason, write
+"the repo doesn't say why". That's information, not failure.
 
-For each major choice (the shape of the system, key outside services, the
-language or framework when it matters to the reader, anything unusual), give
-the reason and label how you know it:
+## 6. Write two things: the guide, and owner notes
 
-- **Stated:** the authors say so in docs, commit messages or comments. Cite it,
-  and say only what the source says. If you add your own reading on top
-  ("which suits customers who..."), that addition is inferred, so label it
-  separately or cut it. A guess under a "Stated" label is worse than an
-  honest guess, because it borrows the source's authority.
-- **Strongly implied:** the evidence points one way (e.g. a migration commit
-  from X to Y after a cost-related issue). Say what the evidence is.
-- **Educated guess:** a common reason teams make this choice, with no
-  repo-specific evidence. Say so in those words.
+**The guide** follows `references/guide-template.md`, layered so a reader can
+stop at any depth with something true: a 30-second version of 5 sentences at
+most, the parts, the journey, the reasons, retelling help. Save it as
+`<repo-name>-explained.md` where the user asks (otherwise the current
+directory, not inside the repo being explained). Mermaid diagrams with plain
+labels, small enough for a phone.
 
-Translate each reason into what it buys: time, money, safety, reliability,
-simplicity, or flexibility. Also name what it costs. Every real decision has a
-downside, and stating it makes the explanation believable. If you can't find a
-reason and can't make a fair guess, write "the repo doesn't say why". That
-sentence is useful information, not a failure.
+Treat the guide as public to the reader's circle, because it will be
+forwarded. No credentials, customer data or internal URLs (name the service,
+never the key). No home-folder paths, hostnames, usernames, private notes, or
+anything from outside the repo, such as your memory of the user.
 
-### 6. Write two things: the guide, and notes for the owner
+**Owner notes** go in your reply, for the person who asked: docs that
+contradict code, stale READMEs, a secret written to logs, a missing backup,
+personal details in files the reader will see. Material business risks still
+belong in the guide's Limits; repo housekeeping belongs here. A defect that
+undercuts the reader's purpose (a bug in the thing being pitched, a security
+or privacy leak) goes **first** as "fix or verify before you send this", with
+file and line.
 
-**The guide** is for the reader. Follow `references/guide-template.md`. It's
-layered so a reader can stop at any depth and still leave with something true:
-a 30-second version (5 sentences at most), then the parts, then the journey,
-then the reasons, then retelling help. Default output is one markdown file
-named `<repo-name>-explained.md`, saved where the user asks (otherwise the
-current working directory, never inside the repo being explained unless
-asked). Diagrams are Mermaid with plain-English labels, small enough to read on
-a phone.
+## 7. Check it before handing it over
 
-**Owner notes** are for the person who asked, in your reply, not in the guide.
-Reading a whole repo carefully surfaces things the owner will want to know but
-the reader doesn't need: docs that contradict the code, stale READMEs, a secret
-or key written to logs, a missing backup, personal details that shouldn't be
-forwarded. Put these in the reply as a short list. Material business risks
-(an investor would want to know that payouts are manual) still belong in the
-guide's "Limits" section. Repo housekeeping (the README's price is out of date)
-belongs in owner notes.
+1. **Readability.** Run `python3 scripts/plain_check.py <guide.md>` (relative
+   to this skill). Aim for grade 9 or below, a body inside the reader's
+   budget, and at most 5 sentences in the 30-second version. For flagged
+   jargon, prefer rewording to a plain word; add a term to the word list only
+   when the reader needs it. Don't bolt bracketed definitions on just to quiet
+   the checker. Rerun after your final edit and quote those numbers.
+2. **Is it actually live?** The most common accuracy failure in testing was a
+   guide describing a greeting removed months earlier and a backup that was a
+   placeholder file. For every feature in the journey, the parts and any
+   backup list: find its call sites, check it isn't switched off by a flag,
+   isn't a stub ("placeholder", "not implemented", an empty body), and wasn't
+   removed later (`git log -S '<name>' --oneline`). Present-but-off is "built
+   but switched off" or "planned", never something that happens. Two things
+   the code alone won't show: **business modes** (pilot mode, billing turned
+   off, sign-ups paused) and **known operational problems** in status or health
+   notes (a cleanup job partly failing, an account suspended). Where the guide
+   describes that behaviour, reflect them there, not only in owner notes; for
+   each, use the most recent dated entry. Trace failure paths in the code too,
+   rather than assuming the polite version ("the caller hears an apology").
+3. **Accuracy.** Reread each factual sentence against your evidence list and
+   delete or relabel anything without a file or commit behind it.
+4. **Retell test.** Read only the 30-second version and the parts list as if
+   you'd never seen the code. Could you explain the product to a friend? For
+   high-stakes readers (investor, client, board), if subagents are available,
+   give a fresh one only the guide, ask it to retell the system in five
+   sentences as a non-technical reader and list what confused it, then fix
+   that.
 
-If you find a defect that undercuts the reader's purpose (a bug that breaks
-the thing being pitched, a security hole, a privacy leak in a file the reader
-will see), put it **first** in owner notes as "fix or verify before you send
-this". Give the file and line. The owner would rather fix it than present it.
-
-### 7. Check it before handing it over
-
-1. Run `python3 scripts/plain_check.py <guide.md>` (path relative to this
-   skill). It reports reading grade, body word count, the 30-second version's
-   sentence count, long sentences, and technical terms used without a
-   definition. Aim for grade 9 or below, a word count inside the reader's
-   budget, and 5 sentences or fewer in the 30-second version. For flagged
-   terms, prefer rewording the sentence to use a plain word. Add the term to
-   the word list only when the reader genuinely needs it. Don't bolt
-   bracketed definitions onto sentences just to quiet the checker, because
-   that makes the prose worse. The checker is a guide, not a judge. Run it
-   again after your final edit and quote those numbers in your reply, not a
-   remembered or rounded one.
-2. **Accuracy pass:** reread each factual sentence against your evidence list.
-   Delete or relabel anything you can't point to a file or commit for. Then
-   do a **"is it actually live?" pass** on every feature named in the journey,
-   the parts list and any backup/fallback list. Code that exists isn't the
-   same as code that runs. Check that each feature is actually called from
-   somewhere (search for its call sites), isn't switched off by a setting or
-   flag, isn't a stub (comments like "stub", "placeholder", "not implemented",
-   "intentionally not called", or a body that does nothing), and wasn't
-   removed or disabled later (`git log -S '<name>' --oneline`). A feature
-   that's present but off is described as "built but switched off" or "planned",
-   never as something that happens. Give claims about what happens when
-   something fails ("the caller hears an apology") the same check. Trace the
-   failure path in the code rather than assuming the polite version. This
-   matters most for investor and client readers, where an overclaim does real
-   damage.
-3. **Retell test:** read only the 30-second version and the parts list, as if
-   you'd never seen the code. Could you explain the product to a friend? If a
-   sentence only makes sense once you've seen the code, rewrite it.
-4. If subagents are available and the stakes are high (investor, client,
-   board), give a fresh subagent only the guide and ask it, playing a
-   non-technical reader, to retell the system in five sentences and list
-   anything confusing. Fix what it stumbles on.
-
-Then reply with: where the file is, the one-sentence version, the analogy
-world used, the checker's numbers, any important "the repo doesn't say"
-gaps, and the owner notes from step 6. Write the reply from the finished
-guide, not from memory of your plan. Counts and section names drift during
-editing ("six decisions" when the guide ended with five).
+Reply with: where the file is, the one-sentence version, the analogy world,
+the checker's numbers, important "the repo doesn't say" gaps, and the owner
+notes. Write it from the finished file, not your plan: reopen it and count
+(sections, decisions, blanks) rather than recalling, and describe only what
+is actually in it. Counts, names and even the analogy drift during editing.
 
 ## Writing rules
 
-- **Plain words, real names in brackets.** Say "the part that remembers
-  customers (engineers call it the database)". The reader understands, and can
-  still talk to an engineer later. Define each necessary technical term once,
-  then use that one name every time. Synonyms make readers think there are two
-  things.
+- **Plain words, real names in brackets:** "the part that remembers
+  customers (engineers call it the database)". Define a needed term once and
+  then use only that name; synonyms make readers think there are two things.
 - **Concrete before abstract.** Start from what a person does ("you text the
-  number") and follow it, rather than opening with layers and services.
-- **Outcomes over mechanics.** "Payments go through Stripe, so card numbers
-  never touch our servers, which removes a big security and legal burden"
-  beats "uses Stripe Checkout with webhook reconciliation".
-- **Short sentences.** About 15 to 20 words. One idea each.
-- **Numbers that mean something.** "about 200 files, a small project" or "it
-  answers in about a second" helps; "47 modules" doesn't.
-- **No condescension.** Plain isn't babyish. Don't say "simply", "just", "easy",
-  or "don't worry about this". Don't apologize for complexity. Explain it.
-- **Be honest about state.** If something is unfinished, experimental, or not
-  wired up, say so. Code in the repo isn't proof that a feature is live.
-- **Say each thing once.** Repetition across sections is the main way these
-  guides bloat. If a fact belongs to a part, say it there and refer back.
-
-## Gotchas
-
-- **Folder-tour syndrome.** Walking through directories one by one is a
-  reference manual, not an explanation. Organize by roles and the journey.
-- **Present isn't live.** The most common accuracy failure in testing: a
-  guide described a pre-recorded greeting that had been removed months
-  earlier, and a backup that was only a placeholder file. Detailed claims in
-  the step-by-step journey are where this hides, because they come from
-  reading code paths that look complete.
-- **Inventing infrastructure.** Don't describe a queue, cache, load balancer or
-  microservice the code doesn't have because "systems like this usually have
-  one". A missing piece can be worth mentioning as a limitation.
-- **Reason inflation.** "They chose TypeScript for type safety and
-  scalability" sounds authoritative and is usually a guess. Label it.
-- **Analogy drift.** Halfway through, the restaurant becomes a factory. Keep
-  one world. Use a plain explanation for anything the world can't carry.
-- **Secrets.** Never copy API keys, tokens, passwords, customer data or
-  internal URLs from env files or configs into the guide. Name the service
-  ("a Twilio account"), never the credential.
-- **It will be forwarded.** Treat the guide as public to the reader's circle.
-  Leave out home-folder paths, machine and host names, usernames, private
-  notes and anything from outside the repo (your memory of the user, other
-  projects). If a personal detail genuinely helps, keep it general and point
-  it out in owner notes so the sender can decide.
-- **The repo isn't the whole system.** Hosted dashboards, no-code tools or
-  manual steps may sit outside the code. When the code hints at them (a webhook
-  from somewhere, a "set this up in the console" note), mention them as outside
-  pieces you couldn't inspect.
+  number") and follow it. Don't tour folders.
+- **Outcomes over mechanics.** "Card numbers never touch our servers, which
+  removes a big security burden" beats "uses Stripe Checkout with webhooks".
+- **Short sentences**, about 15–20 words, one idea each.
+- **Numbers that mean something:** "about 200 files, a small project", not
+  "47 modules".
+- **No condescension.** Not "simply", "just", "easy" or "don't worry about
+  this". Plain isn't babyish; explain complexity rather than apologizing.
+- **Say each thing once.** Repetition across sections is how these guides
+  bloat. Say a fact where it belongs and refer back.

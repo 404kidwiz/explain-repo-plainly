@@ -61,7 +61,9 @@ One short block per major decision (3 to 6):
 Include for cofounder, client and investor readers; for family or curious
 outsiders, skip it unless a limit affects them. Material business risks only.
 Repo housekeeping (stale docs, code/doc mismatches, log hygiene) goes in the
-owner notes in your reply, not here. Plain bullets: single points of failure, things that depend on one outside
+owner notes in your reply, not here. That includes remarks about which
+document is out of date ("older notes say $299"): give the current fact and
+leave the paper trail to owner notes. Plain bullets: single points of failure, things that depend on one outside
 company, parts that look experimental or unfinished, known gaps. Neutral tone.
 This is useful information, not criticism.
 
@@ -71,7 +73,9 @@ This is useful information, not criticism.
 - **Questions people usually ask, with answers:** 3 to 5, e.g. "Is my data
   safe?", "What happens if X goes down?", "Could we swap out Y?", "Why not
   just use <obvious alternative>?" Answer only from evidence; say when the repo
-  doesn't say.
+  doesn't say. For investors, include the questions they actually ask: could
+  a bigger company copy this, how many customers use it, and what each
+  customer costs to serve. Answer from the repo, or say "ask the founder".
 
 ## Word list
 Every technical term used above, with a one-line plain definition, in the same

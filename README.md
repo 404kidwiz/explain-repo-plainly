@@ -66,14 +66,18 @@ evals/                        # test cases (see below)
 
 ## How it was tested
 
-Each test case ran twice on the same prompt: once with the skill and once without it. Graders scored each output against 15 written checks.
+Each test case ran the same prompt with and without the skill (or against an earlier version of it). Graders scored each output against 15 written checks and spot-checked its claims against the real repo.
 
-| Test | With the skill | Without |
+| Round | What was compared | Result |
 |---|---|---|
-| Plain-English guide, 3 cases (iteration 2) | 15/15 on each | 7 to 9 of 15 |
-| Interview prep, 2 cases (iteration 3) | 14/15 on each | 5/15 and 3/15 |
+| 2 | Plain-English guide, 3 cases: skill vs no skill | 15/15 on each vs 7–9 of 15 |
+| 3 | Interview prep, 2 cases: skill vs no skill | 14/15 on each vs 5/15 and 3/15 |
+| 4 | Trimmed skill vs the pre-trim version, 3 cases | 42/45 vs 43/45 (one run each, so within noise) |
+| 5 | Interview prep after fixes, 2 cases, stricter grader | 12/15 on each |
 
-Both interview misses were design decisions missing a "what changes at 10× scale" line. The interview reference was tightened afterwards, and that change hasn't been re-tested yet.
+Round 5's grader also read for gaps by eye: glossary terms the checker doesn't list, and design decisions without a concrete "at 10×" answer. That makes it harsher than earlier rounds. Its findings went into the last edit of `references/interview-mode.md`, which hasn't been re-tested yet. The misses that remain are about wording: one confident first-person line in the AI script, thin scale answers, and missing glossary entries. In every round, the facts checked against the code held up.
+
+**Triggering.** `evals/trigger-eval.json` has 20 realistic requests, 9 that should use the skill and 11 near-misses (code review, wiki docs, resumes, behavioural interviews...). In a clean Claude Code setup the skill never fired on a near-miss. It fired on only about 1 in 5 of the requests it should catch, because Claude often answers directly instead. No description change moved that much, so if you want the skill, ask for it by name.
 
 The cases in `evals/` use the folder format that `claude plugin eval` reads. They point at the author's own projects (`~/Projects/...`), so to run them yourself, change each `prompt.md` to point at a repo you have.
 
