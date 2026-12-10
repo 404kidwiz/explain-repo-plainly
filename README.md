@@ -4,6 +4,8 @@
 
 An agent skill that reads a codebase and explains it so a person can understand it **and retell it**: what the software does, its main parts or layers, how they connect, one real request traced from start to finish, and why it was probably built this way. Each reason is labelled with how sure the explanation is.
 
+<p align="center"><img src="assets/how-it-works.svg" alt="How it works, in three steps. 1, you give it: a repo (web, api, lib, db, docs and git history), built by you, a team or AI agents, and who it is for: an investor, a cofounder, your family or your interviewer. 2, it reads and checks: maps the parts and layers, follows one real request, checks what is actually live, labels every why as stated, strongly implied or educated guess, and checks the words. 3, you get: a plain-English guide built on one everyday comparison, or an interview prep pack with a pitch, walkthrough, layers, trade-offs, likely questions and an honest way to say you built it with AI." width="900"></p>
+
 It works in two modes.
 
 | Mode | Who it's for | What you get |
