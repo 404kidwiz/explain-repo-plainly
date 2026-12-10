@@ -1,19 +1,19 @@
 ---
 name: explain-repo-plainly
 description: >
-  Default skill for explaining a specific repo or app to a human. Use it
-  whenever someone points at a codebase (a path, folder or project name) and
-  asks what it does, what the parts or layers are, how they connect or why it
-  was built that way, and the answer is for a person rather than for code
-  work: themselves as a non-engineer, a cofounder, boss, ops staff, new owner,
-  board, investors, clients or family. Also use it when people need to talk
-  about their own project out loud, such as a recruiter screen, technical
+  Explain a specific repo, app or project to a person, as a plain-English
+  guide or as an interview prep pack. Use it when someone points at a codebase
+  and asks what it does, what the components and layers are, how they connect
+  or why it was built that way. Also use it when builders must explain or
+  defend their own project's architecture in a recruiter screen, technical
   interview, system design round or pitch, even if they vibe-coded it or AI
-  agents wrote most of it. Load it before opening any files. It adds checks
-  that an improvised summary skips: claims backed by files, features
-  confirmed live, honest "why" labels and a jargon check. Not for code
-  review, READMEs or engineer docs, changelogs, resumes, or explaining
-  general tech concepts.
+  coding agents wrote most of it. The reader can be the
+  builder, a non-engineer, cofounder, boss, ops staff, new owner, board,
+  investors, clients or family. Load it before opening any files: it adds
+  checks an improvised summary skips (claims backed by files, features
+  confirmed live, honest "why" labels, a jargon check). Not for code review,
+  writing documentation, changelogs, resumes, or explaining general tech
+  concepts.
 ---
 
 # Explain a repo plainly
