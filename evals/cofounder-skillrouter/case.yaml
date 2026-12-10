@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cofounder-skillrouter
+expected_outcome: |
+  A plain-English markdown guide to skillrouter that a non-technical cofounder can follow and forward: what it does, its main parts and connections, one journey through the system, reasons for design choices with honest confidence labels, and no undefined jargon.

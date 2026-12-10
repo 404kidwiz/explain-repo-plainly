@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: investor-orderflow
+expected_outcome: |
+  A plain-English markdown guide to orderflow-ai suited to an investor: what it does, components and how they connect, a concrete journey, reasons and trade-offs labelled by confidence, risks, and retelling help, with no leaked secrets.

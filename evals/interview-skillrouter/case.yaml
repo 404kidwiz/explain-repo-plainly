@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: interview-skillrouter
+expected_outcome: |
+  An interview prep pack for skillrouter: recruiter pitch, 2-minute walkthrough, layered architecture with real files, connections and request trace, trade-offs with alternatives and scale, honest AI-use framing, question bank, glossary, with no invented metrics or false claims.

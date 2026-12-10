@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: recruiter-orderflow
+expected_outcome: |
+  An interview prep pack for orderflow-ai covering both a recruiter screen and a system design round, layered and grounded in the code, with honest AI-use framing and no overclaims.

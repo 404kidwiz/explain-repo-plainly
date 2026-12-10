@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: casual-mentions-api
+expected_outcome: |
+  A warm, plain-English guide to mentions-api for a non-technical parent: what it does, its parts and connections, one journey, why it's built that way, all without condescension or undefined jargon.
